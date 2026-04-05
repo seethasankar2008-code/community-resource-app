@@ -1,0 +1,538 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A6FD4;--blue-l:#E8F1FD;--teal:#0D9E75;--teal-l:#E1F5EE;
+  --amber:#D97706;--amber-l:#FEF3C7;--red:#DC2626;--red-l:#FEE2E2;
+  --green:#059669;--surf:var(--color-background-secondary);
+  --card:var(--color-background-primary);--bdr:var(--color-border-tertiary);
+  --txt:var(--color-text-primary);--mut:var(--color-text-secondary);
+  --fh:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+}
+body{font-family:var(--fb);color:var(--txt);background:var(--surf)}
+nav{background:var(--card);border-bottom:0.5px solid var(--bdr);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100}
+.logo{font-family:var(--fh);font-weight:800;font-size:1.1rem;color:var(--blue);display:flex;align-items:center;gap:8px}
+.logo-icon{background:var(--blue);color:#fff;width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tabs{display:flex;gap:3px;background:var(--surf);padding:3px;border-radius:9px;border:0.5px solid var(--bdr)}
+.tab{padding:5px 14px;border-radius:7px;font-size:0.82rem;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--mut);font-family:var(--fb);transition:all .18s}
+.tab.active{background:var(--card);color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.live{display:flex;align-items:center;gap:5px;font-size:0.75rem;color:var(--green);font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.screen{display:none;padding:1.5rem}
+.screen.active{display:block}
+h1{font-family:var(--fh);font-size:1.35rem;font-weight:700;margin-bottom:.2rem}
+.sub{font-size:.8rem;color:var(--mut);margin-bottom:1.25rem}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.85rem;margin-bottom:1.25rem}
+.hcard{background:var(--card);border:0.5px solid var(--bdr);border-radius:13px;padding:1.1rem;cursor:pointer;transition:transform .15s}
+.hcard:hover{transform:translateY(-2px)}
+.hcard .ico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:.65rem}
+.hcard .lbl{font-size:.7rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:500;margin-bottom:.15rem}
+.hcard .val{font-family:var(--fh);font-size:1.45rem;font-weight:700;line-height:1;margin-bottom:.2rem}
+.hcard .note{font-size:.72rem;color:var(--mut)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem}
+@media(max-width:680px){.two{grid-template-columns:1fr}}
+.card{background:var(--card);border:0.5px solid var(--bdr);border-radius:13px;padding:1.1rem;margin-bottom:.85rem}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem}
+.ch h3{font-family:var(--fh);font-size:.9rem;font-weight:700}
+.badge{font-size:.68rem;font-weight:500;padding:2px 9px;border-radius:20px}
+.bb{background:var(--blue-l);color:#0C447C}
+.bg{background:var(--teal-l);color:#085041}
+.ba{background:var(--amber-l);color:#633806}
+.br{background:var(--red-l);color:#791F1F}
+.bs{background:var(--surf);color:var(--mut)}
+table.st{width:100%;border-collapse:collapse;font-size:.82rem}
+table.st th{text-align:left;padding:7px 10px;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:500;background:var(--surf)}
+table.st td{padding:9px 10px;border-bottom:0.5px solid var(--bdr);vertical-align:middle}
+table.st tr:last-child td{border-bottom:none}
+table.st tr.hl td{background:var(--blue-l)}
+.tp{background:var(--blue-l);color:#0C447C;padding:2px 9px;border-radius:20px;font-size:.72rem;font-weight:500;display:inline-block}
+.al{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:0.5px solid var(--bdr)}
+.al:last-child{border-bottom:none}
+.adot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0}
+.at{font-size:.82rem}
+.atm{font-size:.72rem;color:var(--mut);margin-top:1px}
+.wh{background:var(--blue);border-radius:14px;padding:1.75rem;color:#fff;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.wh::after{content:'';position:absolute;right:-20px;top:-30px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.05)}
+.wh h2{font-family:var(--fh);font-size:1.75rem;font-weight:800;margin-bottom:.2rem}
+.wh p{opacity:.7;font-size:.85rem}
+.wh .nxt{margin-top:1.25rem;display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.wb{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:9px;font-size:.85rem;font-weight:500}
+.wc{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:9px;font-family:var(--fh);font-size:.95rem;font-weight:700;letter-spacing:2px}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:0.5px solid var(--bdr);border-radius:9px;cursor:pointer;transition:all .15s;background:var(--card);margin-bottom:7px}
+.srow:hover,.srow.active{background:var(--blue-l);border-color:var(--blue)}
+.sn{font-size:.85rem;font-weight:500}
+.si{font-size:.74rem;color:var(--mut)}
+.abtn{border:none;border-radius:9px;padding:10px 20px;font-family:var(--fb);font-size:.84rem;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:7px;width:100%;justify-content:center;margin-bottom:8px;transition:opacity .15s,transform .15s;color:#fff}
+.abtn:hover{opacity:.87;transform:scale(.99)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.85rem;margin-bottom:1.25rem}
+.rc{background:var(--card);border:0.5px solid var(--bdr);border-radius:13px;padding:1.1rem;text-align:center}
+.ri{font-size:24px;margin-bottom:.4rem}
+.rn{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:500;margin-bottom:.4rem}
+.ra{font-family:var(--fh);font-size:1.3rem;font-weight:700;margin-bottom:.2rem}
+.ru{font-size:.7rem;color:var(--mut)}
+.pb{height:5px;background:var(--surf);border-radius:20px;margin:6px 0;overflow:hidden;border:0.5px solid var(--bdr)}
+.pf{height:100%;border-radius:20px;transition:width .6s ease}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1.5px;background:var(--bdr)}
+.tli{position:relative;padding-bottom:1.1rem}
+.tld{position:absolute;left:-18px;top:3px;width:12px;height:12px;border-radius:50%;border:2px solid var(--card)}
+.tlt{font-size:.82rem;font-weight:500}
+.tls{font-size:.74rem;color:var(--mut);margin-top:1px}
+.sep{display:flex;justify-content:space-between;font-size:.82rem;padding:7px 0;border-bottom:0.5px solid var(--bdr)}
+.sep:last-child{border-bottom:none}
+.sep span:last-child{color:var(--mut)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+input[type=text],input[type=number],select,textarea{width:100%;font-family:var(--fb);font-size:.84rem;padding:8px 12px;border:0.5px solid var(--bdr);border-radius:8px;background:var(--surf);color:var(--txt);margin-bottom:.6rem;outline:none}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--blue)}
+label{font-size:.75rem;color:var(--mut);font-weight:500;display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.sbtn{background:var(--blue);color:#fff;border:none;border-radius:9px;padding:9px 20px;font-family:var(--fb);font-size:.84rem;font-weight:500;cursor:pointer;width:100%;margin-top:.2rem;transition:opacity .15s}
+.sbtn:hover{opacity:.88}
+.sbtn.teal{background:var(--teal)}
+.sbtn.red{background:var(--red)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--txt);color:var(--card);padding:10px 18px;border-radius:11px;font-size:.82rem;font-weight:500;z-index:999;transform:translateY(70px);opacity:0;transition:all .3s;max-width:280px}
+.toast.show{transform:translateY(0);opacity:1}
+.ai-box{background:var(--surf);border:0.5px solid var(--bdr);border-radius:11px;padding:.85rem;font-size:.82rem;color:var(--mut);min-height:60px;line-height:1.6}
+.ai-msg{color:var(--txt)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--bdr);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{background:var(--card);border-top:0.5px solid var(--bdr);padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem;color:var(--mut);margin-top:1rem}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;background:var(--surf);border:0.5px solid var(--bdr);padding:2px 9px;border-radius:20px;color:var(--mut)}
+.tag{font-size:.68rem;background:var(--teal-l);color:#085041;padding:2px 8px;border-radius:20px;font-weight:500;margin-left:6px}
+</style>
+
+<nav>
+  <div class="logo"><div class="logo-icon">🏛</div>NammaRations</div>
+  <div class="tabs">
+    <button class="tab active" onclick="go('home',this)">Home</button>
+    <button class="tab" onclick="go('water',this)">Water</button>
+    <button class="tab" onclick="go('ration',this)">Ration</button>
+    <button class="tab" onclick="go('admin',this)">Admin</button>
+  </div>
+  <div class="live"><div class="dot"></div>Live</div>
+</nav>
+
+<!-- HOME -->
+<div id="s-home" class="screen active">
+  <h1>Good Morning, Chennai 👋</h1>
+  <div class="sub" id="home-date">Loading...</div>
+  <div class="grid4" id="home-cards">
+    <div class="hcard" style="cursor:default"><div class="ico" style="background:#E8F1FD">⏳</div><div class="lbl">Loading</div><div class="val" style="color:var(--blue)">...</div><div class="note">Please wait</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="ch"><h3>Water Supply Schedule</h3><span class="badge bb">This Week</span></div>
+      <table class="st"><thead><tr><th>Day</th><th>Street</th><th>Time</th><th>Status</th></tr></thead>
+      <tbody id="sched-body"><tr><td colspan="4" style="color:var(--mut);font-size:.8rem;padding:12px">Loading...</td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>Alerts & Notices</h3><span class="badge ba" id="alert-count">Loading</span></div>
+      <div id="alerts-list"><div class="atm">Loading alerts...</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WATER -->
+<div id="s-water" class="screen">
+  <h1>Water Supply</h1>
+  <div class="sub">Real-time schedule · Ward 42 – Anna Nagar</div>
+  <div class="wh">
+    <div style="font-size:.72rem;opacity:.6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem">Your street</div>
+    <h2 id="w-street">Gandhi Road</h2>
+    <p id="w-zone">Anna Nagar · Ward 42 · Zone B</p>
+    <div class="nxt">
+      <div class="wb">Next supply</div>
+      <div class="wc" id="w-time">06:00 AM</div>
+      <div style="opacity:.6;font-size:.78rem" id="w-day">Tomorrow</div>
+    </div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="ch"><h3>Select Your Street</h3><span class="badge bb">Ward 42</span></div>
+      <div id="street-list">Loading streets...</div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="ch"><h3>Supply Details</h3></div>
+        <div id="w-details">
+          <div class="sep"><span>Duration</span><span>2 hr 45 min</span></div>
+          <div class="sep"><span>Pressure</span><span style="color:var(--teal)">Normal</span></div>
+          <div class="sep"><span>Quality</span><span style="color:var(--teal)">Passed ✓</span></div>
+          <div class="sep"><span>Last supplied</span><span id="w-last">Today, 6:05 AM</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Report a Problem</h3></div>
+        <button class="abtn" style="background:var(--red)" onclick="fileAlert('No water received on '+document.getElementById('w-street').textContent)">🚨 No Water Received</button>
+        <button class="abtn" style="background:var(--amber)" onclick="fileAlert('Low pressure on '+document.getElementById('w-street').textContent)">⚠️ Low Pressure</button>
+        <button class="abtn" style="background:var(--blue)" onclick="fileAlert('Leakage reported at '+document.getElementById('w-street').textContent)">💧 Report Leakage</button>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Ask AI Assistant</h3><span class="tag">AI</span></div>
+        <input type="text" id="ai-q" placeholder="e.g. Why is water delayed today?" />
+        <button class="sbtn" onclick="askAI()">Ask ↗</button>
+        <div class="ai-box" id="ai-ans" style="margin-top:.6rem">AI response will appear here...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RATION -->
+<div id="s-ration" class="screen">
+  <h1>Ration Stock Status</h1>
+  <div class="sub">Anna Nagar FPS Centre · Code: TN-42-087</div>
+  <div class="rgrid" id="ration-cards">
+    <div class="rc"><div class="ri">⏳</div><div class="rn">Loading</div><div class="ra">...</div></div>
+  </div>
+  <div class="two">
+    <div class="card">
+      <div class="ch"><h3>Your Entitlement</h3><span class="badge bg">Card Active</span></div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--bdr);margin-bottom:10px">
+        <div style="width:40px;height:40px;border-radius:10px;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:18px">👤</div>
+        <div><div style="font-weight:500;font-size:.87rem" id="r-name">Loading...</div><div style="font-size:.74rem;color:var(--mut)" id="r-card">Card No: —</div></div>
+      </div>
+      <div id="entitlement-bars">Loading...</div>
+      <button class="sbtn teal" style="margin-top:.8rem" onclick="setReminder()">📅 Set Collection Reminder</button>
+    </div>
+    <div class="card">
+      <div class="ch"><h3>Refill Timeline</h3></div>
+      <div class="tl" id="refill-tl">Loading...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="s-admin" class="screen">
+  <h1>Admin Panel</h1>
+  <div class="sub">Manage water schedules, ration stock, and alerts — all changes persist in real-time</div>
+  <div class="two">
+    <div>
+      <div class="card">
+        <div class="ch"><h3>Update Water Schedule</h3><span class="badge bb">Live Edit</span></div>
+        <label>Street Name</label>
+        <input type="text" id="a-street" placeholder="e.g. Gandhi Road" />
+        <div class="row2">
+          <div><label>Supply Time</label><input type="text" id="a-time" placeholder="6:00 AM" /></div>
+          <div><label>Days</label><input type="text" id="a-days" placeholder="Mon, Wed, Fri" /></div>
+        </div>
+        <label>Status</label>
+        <select id="a-status">
+          <option value="Upcoming">Upcoming</option>
+          <option value="Done">Done</option>
+          <option value="Delayed">Delayed</option>
+          <option value="Tomorrow">Tomorrow</option>
+        </select>
+        <button class="sbtn" onclick="saveStreet()">Save Street Schedule</button>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Post an Alert</h3><span class="badge ba">Broadcast</span></div>
+        <label>Alert Message</label>
+        <textarea id="a-alert" rows="3" placeholder="e.g. Water supply delayed by 30 min on Anna Street tomorrow..."></textarea>
+        <label>Severity</label>
+        <select id="a-severity">
+          <option value="red">High — Red</option>
+          <option value="amber">Medium — Amber</option>
+          <option value="blue">Info — Blue</option>
+          <option value="teal">Good News — Teal</option>
+        </select>
+        <button class="sbtn red" style="margin-top:.4rem" onclick="postAlert()">Broadcast Alert</button>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="ch"><h3>Update Ration Stock</h3><span class="badge bg">Live Edit</span></div>
+        <label>Item</label>
+        <select id="a-item">
+          <option value="rice">Rice (kg)</option>
+          <option value="sugar">Sugar (kg)</option>
+          <option value="kerosene">Kerosene (L)</option>
+          <option value="wheat">Wheat (kg)</option>
+        </select>
+        <label>Available Quantity</label>
+        <input type="number" id="a-qty" placeholder="e.g. 4820" />
+        <label>Total Capacity</label>
+        <input type="number" id="a-cap" placeholder="e.g. 6000" />
+        <label>Next Refill Date</label>
+        <input type="text" id="a-refill" placeholder="e.g. April 9, 2026" />
+        <button class="sbtn teal" style="margin-top:.2rem" onclick="saveStock()">Update Stock</button>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Current Stored Data</h3><span class="badge bs">Debug</span></div>
+        <div id="db-view" style="font-size:.75rem;color:var(--mut);line-height:1.7;max-height:220px;overflow-y:auto">Loading...</div>
+        <button class="sbtn" style="background:var(--red);margin-top:.6rem" onclick="resetDB()">Reset All Data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>NammaRations · Ward 42 · Anna Nagar, Chennai</div>
+  <div style="display:flex;gap:6px">
+    <span class="chip">🏛 TNPDS</span>
+    <span class="chip">💧 CMWSSB</span>
+    <span class="chip">🤖 AI Powered</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULT = {
+  streets:[
+    {name:"Anna Street",time:"6:00 AM",days:"Sun, Tue, Thu",status:"Done"},
+    {name:"Gandhi Road",time:"6:00 AM",days:"Mon, Wed, Fri",status:"Tomorrow"},
+    {name:"Market Street",time:"7:00 AM",days:"Mon, Thu, Sat",status:"Upcoming"},
+    {name:"Lake View Road",time:"5:30 AM",days:"Tue, Fri, Sun",status:"Upcoming"},
+    {name:"North Road",time:"6:30 AM",days:"Wed, Sat, Sun",status:"Upcoming"}
+  ],
+  stock:{
+    rice:{avail:4820,cap:6200,emoji:"🌾",unit:"kg",refill:"April 9, 2026"},
+    sugar:{avail:1140,cap:2500,emoji:"🍬",unit:"kg",refill:"April 12, 2026"},
+    kerosene:{avail:680,cap:1100,emoji:"🛢",unit:"L",refill:"April 15, 2026"},
+    wheat:{avail:320,cap:1400,emoji:"🌽",unit:"kg",refill:"April 8, 2026"}
+  },
+  alerts:[
+    {msg:"Water supply delayed 30 min on Gandhi Rd tomorrow due to pipe maintenance.",color:"red",time:"2 hours ago"},
+    {msg:"Rice stock refill arriving April 9 — collect within 3 days at nearest centre.",color:"amber",time:"Yesterday"},
+    {msg:"New digital ration card linking available. Visit Ration tab to link your card.",color:"blue",time:"2 days ago"},
+    {msg:"Zone B water tank cleaned & refilled. Quality check passed.",color:"teal",time:"3 days ago"}
+  ],
+  user:{name:"Rajan Family · PHH Card",card:"TN042-19847 · 4 members"},
+  entitlement:{rice:{used:10,total:12},sugar:{used:1,total:2},kerosene:{used:3,total:5},wheat:{used:2,total:6}}
+};
+
+let DB = {};
+
+async function loadDB(){
+  try{
+    const r = await window.storage.get('nr-db',true);
+    DB = r ? JSON.parse(r.value) : JSON.parse(JSON.stringify(DEFAULT));
+  }catch(e){ DB = JSON.parse(JSON.stringify(DEFAULT)); }
+  renderAll();
+}
+
+async function saveDB(){
+  try{ await window.storage.set('nr-db', JSON.stringify(DB), true); }catch(e){}
+  renderDebug();
+}
+
+function renderAll(){
+  renderHome(); renderStreets(); renderRation(); renderDebug();
+}
+
+function renderHome(){
+  const now = new Date();
+  document.getElementById('home-date').textContent =
+    now.toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) + ' · Ward 42 – Anna Nagar';
+
+  const stk = DB.stock;
+  const pcts = Object.values(stk).map(s=>Math.round(s.avail/s.cap*100));
+  const avg = Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length);
+  const nxt = DB.streets.find(s=>s.status==='Tomorrow')||DB.streets[0];
+  const alertCount = DB.alerts.length;
+
+  document.getElementById('home-cards').innerHTML = `
+    <div class="hcard" onclick="go('water',document.querySelectorAll('.tab')[1])" style="cursor:pointer">
+      <div class="ico" style="background:#E8F1FD">💧</div>
+      <div class="lbl">Next Water Supply</div>
+      <div class="val" style="color:var(--blue)">${nxt.time}</div>
+      <div class="note">${nxt.name} · ${nxt.days.split(',')[0]}</div>
+    </div>
+    <div class="hcard" onclick="go('ration',document.querySelectorAll('.tab')[2])" style="cursor:pointer">
+      <div class="ico" style="background:#E1F5EE">🌾</div>
+      <div class="lbl">Ration Stock</div>
+      <div class="val" style="color:var(--teal)">${avg}%</div>
+      <div class="note">Rice · Sugar · Kerosene · Wheat</div>
+    </div>
+    <div class="hcard">
+      <div class="ico" style="background:#FEF3C7">⚡</div>
+      <div class="lbl">Active Alerts</div>
+      <div class="val" style="color:var(--amber)">${alertCount}</div>
+      <div class="note">Tap Alerts to view all</div>
+    </div>
+    <div class="hcard" style="cursor:default">
+      <div class="ico" style="background:var(--surf)">📍</div>
+      <div class="lbl">Your Zone</div>
+      <div class="val" style="font-size:1rem;color:var(--txt);margin-top:4px">Ward 42</div>
+      <div class="note">Anna Nagar · Zone B</div>
+    </div>`;
+
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const today = new Date().getDay();
+  document.getElementById('sched-body').innerHTML = DB.streets.map((s,i)=>{
+    const clr = s.status==='Done'?'bg':s.status==='Tomorrow'?'bb':s.status==='Delayed'?'br':'bs';
+    const hl = s.status==='Tomorrow'?' class="hl"':'';
+    return `<tr${hl}><td style="color:var(--mut);font-size:.74rem">${days[i]}</td>
+      <td>${s.name}</td><td><span class="tp">${s.time}</span></td>
+      <td><span class="badge ${clr}">${s.status}</span></td></tr>`;
+  }).join('');
+
+  document.getElementById('alert-count').textContent = alertCount + ' Active';
+  document.getElementById('alerts-list').innerHTML = DB.alerts.map(a=>`
+    <div class="al">
+      <div class="adot" style="background:var(--${a.color})"></div>
+      <div><div class="at">${a.msg}</div><div class="atm">${a.time}</div></div>
+    </div>`).join('');
+}
+
+function renderStreets(){
+  const sel = document.getElementById('street-list');
+  if(!sel) return;
+  sel.innerHTML = DB.streets.map((s,i)=>`
+    <div class="srow${i===1?' active':''}" onclick="pickStreet(this,'${s.name}','${s.time}','${s.days}')">
+      <div><div class="sn">${s.name}</div><div class="si">${s.days}</div></div>
+      <span class="tp">${s.time}</span>
+    </div>`).join('');
+}
+
+function renderRation(){
+  const stk = DB.stock;
+  document.getElementById('ration-cards').innerHTML = Object.entries(stk).map(([k,v])=>{
+    const pct = Math.round(v.avail/v.cap*100);
+    const col = pct<30?'var(--red)':pct<60?'var(--amber)':'var(--teal)';
+    const lbl = pct<30?`<div class="ru" style="color:var(--red)">Low — ${pct}%</div>`:`<div class="ru">${pct}% available</div>`;
+    return `<div class="rc">
+      <div class="ri">${v.emoji}</div>
+      <div class="rn">${k.charAt(0).toUpperCase()+k.slice(1)}</div>
+      <div class="ra" style="color:${col}">${v.avail.toLocaleString()} ${v.unit}</div>
+      <div class="pb"><div class="pf" style="width:${pct}%;background:${col}"></div></div>
+      ${lbl}</div>`;
+  }).join('');
+
+  document.getElementById('r-name').textContent = DB.user.name;
+  document.getElementById('r-card').textContent = 'Card No: ' + DB.user.card;
+
+  const ent = DB.entitlement;
+  document.getElementById('entitlement-bars').innerHTML = Object.entries(ent).map(([k,v])=>{
+    const pct = Math.round(v.used/v.total*100);
+    const col = pct>85?'var(--teal)':pct>50?'var(--blue)':'var(--amber)';
+    return `<div style="margin-bottom:.7rem">
+      <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px">
+        <span style="font-weight:500">${k.charAt(0).toUpperCase()+k.slice(1)}</span>
+        <span style="color:var(--mut)">${v.used} / ${v.total} ${DB.stock[k].unit}</span>
+      </div>
+      <div class="pb"><div class="pf" style="width:${pct}%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('refill-tl').innerHTML = Object.entries(stk).map(([k,v])=>{
+    const pct = Math.round(v.avail/v.cap*100);
+    const col = pct<30?'var(--red)':pct<60?'var(--amber)':'var(--teal)';
+    return `<div class="tli"><div class="tld" style="background:${col}"></div>
+      <div class="tlt">${k.charAt(0).toUpperCase()+k.slice(1)} Refill</div>
+      <div class="tls">${v.refill}</div></div>`;
+  }).join('');
+}
+
+function renderDebug(){
+  document.getElementById('db-view').innerHTML =
+    '<pre style="white-space:pre-wrap;word-break:break-all">'+
+    JSON.stringify({streets:DB.streets.length+' entries',stock:Object.keys(DB.stock),alerts:DB.alerts.length+' items',lastSaved:new Date().toLocaleTimeString()},null,2)+
+    '</pre>';
+}
+
+function go(id, tabEl){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  if(tabEl) tabEl.classList.add('active');
+}
+
+function pickStreet(el,name,time,days){
+  document.querySelectorAll('.srow').forEach(r=>r.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('w-street').textContent = name;
+  document.getElementById('w-time').textContent = time;
+  document.getElementById('w-day').textContent = 'Next · '+days.split(',')[0].trim();
+  toast('Showing: '+name);
+}
+
+function fileAlert(msg){
+  DB.alerts.unshift({msg,color:'red',time:'Just now'});
+  saveDB(); renderHome(); toast('Alert filed: '+msg.substring(0,40)+'...');
+}
+
+function postAlert(){
+  const msg = document.getElementById('a-alert').value.trim();
+  const sev = document.getElementById('a-severity').value;
+  if(!msg){ toast('Enter an alert message'); return; }
+  DB.alerts.unshift({msg,color:sev,time:'Just now'});
+  document.getElementById('a-alert').value='';
+  saveDB(); renderHome(); toast('Alert broadcast to all users!');
+}
+
+function saveStreet(){
+  const name = document.getElementById('a-street').value.trim();
+  const time = document.getElementById('a-time').value.trim();
+  const days = document.getElementById('a-days').value.trim();
+  const status = document.getElementById('a-status').value;
+  if(!name||!time){ toast('Fill in street name and time'); return; }
+  const existing = DB.streets.findIndex(s=>s.name.toLowerCase()===name.toLowerCase());
+  if(existing>=0) DB.streets[existing] = {name,time,days,status};
+  else DB.streets.push({name,time,days,status});
+  saveDB(); renderHome(); renderStreets(); toast('Schedule saved for '+name+'!');
+}
+
+function saveStock(){
+  const item = document.getElementById('a-item').value;
+  const avail = parseInt(document.getElementById('a-qty').value);
+  const cap = parseInt(document.getElementById('a-cap').value);
+  const refill = document.getElementById('a-refill').value.trim();
+  if(isNaN(avail)||isNaN(cap)){ toast('Enter valid numbers'); return; }
+  DB.stock[item].avail = avail;
+  DB.stock[item].cap = cap;
+  if(refill) DB.stock[item].refill = refill;
+  saveDB(); renderRation(); renderHome(); toast(item.charAt(0).toUpperCase()+item.slice(1)+' stock updated!');
+}
+
+function setReminder(){
+  const refill = DB.stock.rice.refill;
+  DB.alerts.unshift({msg:'Collection reminder set for '+refill+'. Visit your nearest FPS centre.',color:'teal',time:'Just now'});
+  saveDB(); renderHome(); toast('Reminder set for '+refill);
+}
+
+async function resetDB(){
+  DB = JSON.parse(JSON.stringify(DEFAULT));
+  await saveDB(); renderAll(); toast('Data reset to defaults.');
+}
+
+async function askAI(){
+  const q = document.getElementById('ai-q').value.trim();
+  if(!q){ toast('Type a question first'); return; }
+  const box = document.getElementById('ai-ans');
+  box.innerHTML = '<span class="spin"></span> Thinking...';
+
+  const ctx = `You are a helpful assistant for NammaRations, a civic utility dashboard for water supply and ration management in Chennai, India (Ward 42, Anna Nagar). 
+Current water schedule: ${JSON.stringify(DB.streets)}.
+Current stock: ${JSON.stringify(DB.stock)}.
+Recent alerts: ${DB.alerts.slice(0,3).map(a=>a.msg).join(' | ')}.
+Answer in 2-3 sentences, be helpful and specific.`;
+
+  try{
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:300,
+        system: ctx,
+        messages:[{role:'user',content:q}]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.map(c=>c.text||'').join('')||'No response.';
+    box.innerHTML = '<span class="ai-msg">'+text+'</span>';
+  }catch(e){
+    box.innerHTML = 'AI unavailable right now. Try again shortly.';
+  }
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+loadDB();
+</script>
